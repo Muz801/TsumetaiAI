@@ -1,0 +1,8 @@
+.DS_Store
+.claude/settings.local.json
+log/*
+!log/runs.jsonl
+!log/lead.jsonl
+!log/reports/
+log/reports/*
+!log/reports/.gitkeep

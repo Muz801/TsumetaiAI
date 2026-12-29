@@ -1,0 +1,122 @@
+/* Motion. Everything here hangs from classes that js/motion.js adds, so without it the page is untouched. */
+
+/* ---- The opening: hero, machine and light on one sticky screen ---- */
+
+/* 3.3 screens. Longer only where the machine is taller than the screen: --mh is measured in motion.js */
+.opening.is-live { display: grid; grid-template-columns: 100%; height: calc(230svh + max(100svh, var(--mh, 100svh))); }
+.is-live > :is(.hero, .machine, .flash) { grid-area: 1 / 1; align-self: start; position: sticky; top: 0; }
+.is-live > :is(.hero, .flash) { height: 100svh; }
+.is-live > .flash { inset: 0 auto auto; }
+/* Not "visibility": Tab has to reach the machine, and motion.js then goes to it */
+.is-live > .machine, .is-live > .machine > .copy { opacity: 0; }
+.is-live > .machine { pointer-events: none; }
+.is-live > .hero .art { transform-origin: 66.2% 31.3%; }
+.is-live > .machine .art { transform-origin: 72.7% 41%; }
+/* While a drawing is scaled, a hairline of it shows under the dark lower edge of its scene. A mask cuts
+   the drawing and its shade as one; a clip cuts them apart and leaves the line */
+.is-live > .hero .scene { mask-image: linear-gradient(#000 calc(100% - 3px), transparent 0); }
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) and (min-height: 561px) {
+  .is-live > .machine .scene { mask-image: linear-gradient(#000 calc(100% - 3px), transparent 0); }
+}
+/* .85 of the way: STOP in motion.js */
+.machine-stop { position: absolute; left: 0; top: calc(.85 * 230svh); pointer-events: none; }
+
+/* ---- The air ---- */
+
+.ground-light, .mists, .mists i, .fall, .fall i { position: absolute; pointer-events: none; }
+
+/* The light of the window on the wet stones */
+.ground-light { left: 54%; top: 86%; width: 32%; height: 14%; background: radial-gradient(closest-side, rgb(190 90 255 / .55), transparent); mix-blend-mode: screen; }
+
+/* Over the drawing, its shade and the can, under the words, and cut at the edges of the screen. The box is
+   a group of its own, so it blends too: with "screen" in both, it is as if each layer blended with the drawing */
+.mists { inset: 0; z-index: -1; overflow: hidden; }
+.mists, .mists i { mix-blend-mode: screen; }
+.mists i { inset: 45% -60% -12%; opacity: .55; background: radial-gradient(38% 46% at 22% 62%, rgb(122 44 160 / .55), transparent 70%), radial-gradient(30% 38% at 52% 48%, rgb(98 30 138 / .5), transparent 70%), radial-gradient(36% 44% at 80% 66%, rgb(130 52 168 / .5), transparent 70%); }
+.mists i + i { inset: 30% -60% 10%; opacity: .35; scale: -1 1; }
+
+/* Leaves of ink, like the loose ones of the drawings, each of its own size. The box is what one travels:
+   down its height and left its width */
+.fall { top: 0; width: 12%; height: 100%; }
+.fall i { left: 0; top: 0; width: calc((12px + var(--w) * .01) * var(--leaf, 1)); aspect-ratio: 26 / 14; }
+.fall svg { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--ink); stroke: var(--ink); stroke-width: 1px; stroke-linejoin: miter; }
+.fall path { vector-effect: non-scaling-stroke; }
+.fall path + path { fill: none; stroke: rgb(150 72 214 / .45); }
+.machine .fall:nth-last-child(1) { left: 66%; }
+.machine .fall:nth-last-child(2) { left: 88%; --leaf: .7; }
+.machine .fall:nth-last-child(3) { left: 59%; --leaf: 1.2; }
+.machine .fall:nth-last-child(4) { left: 97%; }
+.machine .fall:nth-last-child(5) { left: 76%; --leaf: .8; }
+/* One in five here, and two in seven in the brand, are only an outline */
+.machine .fall:nth-last-child(4) svg, .brand-scene .fall:is(:nth-last-child(3), :nth-last-child(6)) svg { fill: rgb(8 4 11 / .4); stroke: rgb(150 72 214 / .8); }
+
+/* ---- The brand: one screen that changes three times ---- */
+
+/* 4.3 screens: BRAND in motion.js. The three scenes share one cell and stay there, each over the one before */
+/* Clipped sideways: on narrow screens a tilted can that waits below is wider than its margin */
+.brand-story.is-live { display: grid; grid-template-columns: 100%; height: 430svh; overflow-x: clip; }
+.is-live > .brand-scene { grid-area: 1 / 1; align-self: start; position: sticky; top: 0; height: 100svh; }
+.is-live > :is(.scene-2, .scene-3) { clip-path: circle(0% at 52% 58%); }
+.is-live > .brand-scene .art { transform-origin: 52% 60%; }
+/* GSAP turns the cans, so that they rise straight up and not along their own tilt */
+.is-live > .brand-scene .big-can { rotate: none; }
+/* The same hairline as in the opening */
+.is-live > .brand-scene .scene { mask-image: linear-gradient(#000 calc(100% - 3px), transparent 0); }
+
+/* The leaves end above the words */
+.brand-scene .fall { height: 55%; }
+.brand-scene .fall i { width: calc((12px + min(1cqw, 15px)) * var(--leaf, 1)); }
+.brand-scene .fall:nth-last-child(1) { left: 34%; --leaf: .8; }
+.brand-scene .fall:nth-last-child(2) { left: 78%; }
+.brand-scene .fall:nth-last-child(3) { left: 14%; }
+.brand-scene .fall:nth-last-child(4) { left: 58%; --leaf: 1.25; }
+.brand-scene .fall:nth-last-child(5) { left: 100%; --leaf: .7; }
+.brand-scene .fall:nth-last-child(6) { left: 24%; }
+.brand-scene .fall:nth-last-child(7) { left: 68%; --leaf: 1.2; }
+
+/* ---- Ingredients ---- */
+
+/* The smoke at its widest, and the tilted cans of Flavors, go past the edge of a phone, which would
+   then make the whole page wider */
+.ingredients.is-live, .is-live ~ .flavors { overflow-x: clip; }
+.ingredients.is-live .smoke { mask-image: radial-gradient(closest-side, #000 40%, transparent); }
+
+/* ---- Cold ---- */
+
+/* 2.3 screens: COLD in motion.js */
+.cold-track { height: 230svh; }
+.cold-track > .cold { position: sticky; top: 0; height: 100svh; }
+.cold-track .art { transform-origin: 32% 60%; }
+/* Over the drawing and under the words */
+.frost { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; background: radial-gradient(120% 120%, transparent 52%, rgb(214 170 245 / .5)); }
+
+/* ---- The sip ---- */
+
+/* These last sections get no class of their own: they follow the live opening */
+.is-live ~ .sip .art { transform-origin: 55% 35%; }
+/* Split in letters, the name could break anywhere */
+.is-live ~ .sip .sip-name { white-space: nowrap; }
+/* Over the dark fade of the scene, which is still under the words */
+.drop-layer { z-index: 1; pointer-events: none; }
+/* From the lip down, 40% of the height of the scene */
+.drop-way { width: .8%; height: 40cqh; margin-left: -.4%; pointer-events: none; }
+.sip-drop { display: block; aspect-ratio: 10 / 17; transform-origin: 50% 0; opacity: 0; }
+.sip-drop svg { display: block; width: 100%; overflow: visible; fill: var(--bone); stroke: var(--ink); }
+
+/* ---- Flavors ---- */
+
+.is-live ~ .flavors .flavor-pick img { translate: 0 var(--rise, 0); rotate: var(--tilt, 0deg); }
+
+/* ---- About us and the closing ---- */
+
+.is-live ~ .about .art { transform-origin: 70% 45%; }
+
+/* The same hairline as in the opening, where the drawing ends in the dark */
+.is-live ~ :is(.cold-track, .sip) .scene { mask-image: linear-gradient(#000 calc(100% - 3px), transparent 0); }
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) and (min-height: 561px) {
+  .is-live ~ :is(.about, .closing) .scene { mask-image: linear-gradient(#000 calc(100% - 3px), transparent 0); }
+}
+/* On sideways phones the drawing of the sip also ends in the dark on its left */
+@media (orientation: landscape) and (max-height: 560px) {
+  .is-live ~ .sip .scene { mask-image: linear-gradient(#000 calc(100% - 3px), transparent 0), linear-gradient(to right, transparent 3px, #000 0); mask-composite: intersect; }
+}

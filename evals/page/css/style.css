@@ -1,0 +1,392 @@
+:root {
+  --ink: #08040b;
+  --violet: #5b1585;
+  --deep: #35094f;
+  --glow: #c46bff;
+  --bone: #d3c8c3;
+  --side: clamp(20px, 5vw, 84px);
+  --title: 'Reggae One', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--ink); color: var(--bone); font: 400 clamp(1.0625rem, 1.4vw, 1.25rem)/1.65 'Zen Kaku Gothic New', sans-serif; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--glow); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+h1, h2, h3, .brand, .temperature { font-family: var(--title); font-weight: 400; line-height: 1.05; }
+h2 { font-size: clamp(2.2rem, 5.6vw, 5rem); max-width: 8.2em; text-wrap: balance; }
+
+/* Header */
+.site-header { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 24px var(--side); text-shadow: 0 0 8px var(--ink); }
+.site-header .brand { font-size: 1.7rem; }
+.site-header nav { display: flex; gap: clamp(12px, 2.5vw, 36px); font-size: clamp(.875rem, 3.85vw, 1rem); font-weight: 700; }
+.site-header a { padding-block: 4px; }
+
+/* A screen: a drawing that covers it, and text on top */
+.screen { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px var(--side) 56px; isolation: isolate; }
+.scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; container-type: size; }
+.scene::after { content: ''; position: absolute; inset: 0; pointer-events: none;background: linear-gradient(to top, var(--ink) 2%, transparent 50%); }
+
+/* The drawing's own box: everything inside is placed in percent, so it stays on the ink when cropped */
+.art { --w: max(100cqw, 177.683cqh); position: absolute; width: var(--w); aspect-ratio: 1672 / 941; left: calc((100cqw - var(--w)) * var(--fx, .5)); top: calc((100cqh - var(--w) / 1.77683) * .5); }
+.art > img { width: 100%; height: 100%; }
+.point { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
+.light { width: calc(var(--size) * 1%); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); mix-blend-mode: screen; opacity: .35; pointer-events: none; }
+
+.copy > * + * { margin-top: 16px; }
+.copy p { max-width: 29em; }
+
+.hero .copy { align-self: flex-end; text-align: right; }
+.hero { padding-bottom: 48px; }
+.hero h1 { font-size: min(10.7vw, 22svh); }
+.hero .copy p { margin: 0 0 0 auto; font-size: clamp(1.1875rem, 1.9vw, 1.7rem); }
+
+.about { justify-content: center; }
+.machine .scene::after, .about .scene::after { background: linear-gradient(to right, rgb(8 4 11 / .85), rgb(8 4 11 / .5) 35%, transparent 55%); }
+/* The text column stops where the window of the machine begins */
+.machine { --w: max(100vw, 177.683svh); --clear: calc(.64474 * var(--w) - (var(--w) - 100vw) * var(--fx) - var(--side) - 12px); }
+.machine .copy { max-width: min(36rem, 46%, var(--clear)); }
+
+/* The machine: top anchored, so nothing moves when a can is chosen; sizes follow the height too */
+.machine { --fx: .75; justify-content: flex-start; padding-top: 14svh; padding-bottom: 24px; }
+.machine h2 { font-size: clamp(2rem, min(4.33vw, 7.6svh), 5.3rem); }
+.machine .copy p { line-height: 1.6; font-size: clamp(1rem, min(1.4vw, 2.45svh), 1.25rem); }
+.machine .copy > .machine-intro { margin-top: 2svh; }
+.flavor-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.machine .copy > .flavor-buttons { margin-top: 3.2svh; }
+.flavor-button { min-height: clamp(40px, 6.6svh, 54px); padding: 0 20px; border: 2px solid var(--bone); font-size: 1.0625rem; font-weight: 700; }
+.flavor-button:hover { background: var(--violet); }
+.flavor-button[aria-pressed='true'] { background: var(--bone); color: var(--ink); }
+.machine .copy > .machine-choice { margin-top: 3.4svh; }
+.machine-choice h3 { font-size: clamp(1.9rem, min(3.2vw, 5.7svh), 3.9rem); }
+.machine .machine-choice p { max-width: none; margin-top: .9svh; }
+.machine-choice .meters { margin-top: 1.8svh; font-size: .9375rem; }
+.machine-choice .meters li { grid-template-columns: 62px 1fr; max-width: 420px; line-height: clamp(22px, 3.55svh, 29px); }
+.machine-choice .meter { height: 6px; }
+.machine-choice .meter i { background: rgb(211 200 195 / .22); }
+.machine-choice .meter .on { background: var(--bone); }
+
+.about h2 { font-size: clamp(2.2rem, min(3.9vw, 7.2svh), 5rem); max-width: 9.6em; }
+.machine-window { position: absolute; left: 64.474%; top: 28.268%; width: 16.806%; height: 25.824%; }
+.machine-tray { position: absolute; left: 67.8%; top: 67.4%; width: 12.6%; height: 7%; container-type: size; }
+/* The fallen can lies on its side: its height is its length along the tray */
+.tray-can { position: absolute; left: 50%; top: 50%; height: 72cqw; max-width: none; translate: -50% -50%; rotate: 90deg; filter: brightness(.85); }
+.tray-can[hidden] { display: none; }
+/* The darker cans need more light than Full Moon to be read lying down */
+.tray-can[data-flavor='cat-eyes'], .tray-can[data-flavor='stray-light'] { filter: brightness(1.15) drop-shadow(0 0 2px var(--glow)); }
+.can-slot { position: absolute; }
+.can-slot img { width: 100%; height: 100%; }
+.can-slot.is-out img { visibility: hidden; }
+.can-slot:focus-visible { outline-offset: 0; box-shadow: 0 0 0 5px var(--ink); }
+.slot-0 { left: 8.19%; top: 23.05%; width: 27.4%; height: 73.66%; }
+.slot-1 { left: 38.08%; top: 21.81%; width: 28.11%; height: 74.49%; }
+.slot-2 { left: 69.04%; top: 20.99%; width: 28.47%; height: 75.31%; }
+.big-can { position: absolute; z-index: -1; top: 26%; height: 65%; width: auto; rotate: 6deg; filter: drop-shadow(0 0 28px var(--deep)); }
+.can-right .big-can { right: 10%; }
+.can-left .big-can { left: 9%; rotate: -6deg; }
+.can-left .copy { align-self: flex-end; }
+.can-left .scene::after { background: linear-gradient(to top, var(--ink) 2%, transparent 50%), linear-gradient(to left, rgb(8 4 11 / .8), transparent 55%); }
+
+.brand-scene { padding-bottom: max(24px, 8svh); }
+.brand-scene .copy { width: min(max(36rem, 44%), 60%); }
+.brand-scene h2 { font-size: clamp(1.9rem, min(5.17vw, 10svh), 6.2rem); }
+.brand-scene p, .ingredient p, .cold p, .sip p { text-wrap: pretty; }
+.brand-scene .copy p { max-width: 27em; }
+.scene-2 .copy { padding: 20px 24px; background: rgb(53 9 79 / .72); }
+
+/* Three drawings edge to edge; each one shrinks until it fits the height of the screen */
+.ingredients { --room: 66px; padding: 96px 0 64px; }
+.ingredients h2 { margin-inline: var(--side); font-size: clamp(2.2rem, 5vw, 6rem); }
+.ingredients ul { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: -3.6vw; }
+.ingredient-art { position: relative; max-width: min(554px, (100svh - var(--room)) * .6442); margin: 0 auto -7%; }
+/* The three files differ in width: one shared box, filled from the bottom, keeps them the same height */
+.ingredient-art img { width: 100%; height: auto; mix-blend-mode: lighten; }
+.ingredient-art img:first-child { aspect-ratio: 554 / 860; object-fit: cover; object-position: bottom; }
+/* A cut-off grape at the right edge of the file */
+.ingredient:first-child img { clip-path: polygon(0 0, 100% 0, 100% 56%, 96% 56%, 96% 68%, 100% 68%, 100% 100%, 0 100%); }
+/* The ground of the blackberry drawing ends higher than the other two */
+.ingredient:nth-child(2) img { translate: 0 1.6%; }
+/* smoke.webp is the top right part of the plum drawing; motion raises it */
+.ingredient-art .smoke { position: absolute; left: 31.05%; top: 0; width: 68.95%; mix-blend-mode: screen; opacity: .6; }
+.ingredient h3, .ingredient p { position: relative; padding-inline: 5vw 2.5vw; text-wrap: balance; }
+.ingredient h3 { font-size: clamp(1.25rem, 2.2vw, 2.6rem); margin-bottom: 8px; }
+.ingredient p { font-size: clamp(1.0625rem, 1.25vw, 1.4rem); }
+
+/* The stream starts a little closer, as in screen 09; motion eases .cold .art back to 1 */
+.cold { justify-content: center; padding-block: max(16px, 9svh) calc(9svh + 13px); }
+.cold .art { scale: 1.15; transform-origin: 30% 56%; }
+.cold .scene::after { background: linear-gradient(to top, var(--ink), transparent 30%), linear-gradient(to left, rgb(8 4 11 / .7), transparent 50%); }
+.cold .copy { align-self: flex-end; width: 42.2%; }
+.cold h2 { font-size: clamp(1.6rem, min(3.8vw, 7svh), 4.8rem); max-width: none; }
+.cold .temperature { font-size: min(14.6vw, 26.4svh); margin: 0 0 -.06em; }
+.temperature-minus:not([hidden]) { display: inline-block; width: .26em; height: .065em; margin-right: .08em; vertical-align: .28em; background: currentColor; }
+
+.sip { padding-bottom: clamp(20px, 4.4svh, 56px); }
+.sip .scene::after { background: linear-gradient(to top, var(--ink) 14%, transparent 42%); }
+.sip .copy { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.sip .copy > * { margin: 0; }
+.sip-name { font-size: 9.5vw; max-width: none; }
+.sip .copy p { max-width: 27em; }
+
+/* --can is the height of the chosen can: it follows the width, and the height of the screen */
+.flavors { --can: min(33.4vw, 58.7svh); display: grid; grid-template-columns: 1.19fr 1fr; gap: clamp(14px, 6.8svh, 80px) clamp(24px, 5.35vw, 96px); align-content: center; align-items: center; min-height: 100svh; padding: max(20px, 4svh) var(--side); background: var(--bone); color: var(--ink); }
+.flavors :focus-visible { outline-color: var(--violet); }
+.flavors h2 { grid-column: 1 / -1; max-width: none; font-size: clamp(2rem, min(5vw, 9svh), 6rem); }
+.flavor-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2.5vw, 48px); align-items: end; }
+.flavor-pick { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 2.6svh, 24px); font-size: 1rem; font-weight: 700; }
+.flavor-pick:focus-visible { outline: 0; }
+.flavor-pick img { width: min(82%, var(--can) * .344); height: auto; aspect-ratio: 377 / 899; }
+.flavor-pick[aria-pressed='true'] img { width: min(100%, var(--can) * .419); }
+.flavor-pick span { border-bottom: 3px solid transparent; }
+.flavor-pick:hover span { color: var(--violet); }
+.flavor-pick[aria-pressed='true'] span { border-color: var(--violet); }
+.flavor-panel { font-size: clamp(.9375rem, min(1.25vw, 2.2svh), 1.5rem); }
+.flavor-panel > * + * { margin-top: min(.7em, 1.6svh); }
+.flavor-panel p { max-width: 31em; text-wrap: pretty; }
+.flavor-panel dd { text-wrap: balance; }
+.flavor-panel h3 { font-size: clamp(2.2rem, min(4.4vw, 7.7svh), 5.3rem); color: var(--violet); }
+.flavor-panel .flavor-use { font-size: 1.33em; }
+.flavor-panel .flavor-mix { font-size: 1.16em; }
+.flavor-use, .flavor-mix, .meters, dt { font-weight: 700; }
+.meters li { display: grid; grid-template-columns: 4.5em 1fr; align-items: center; max-width: 26rem; }
+.flavor-panel .meters { margin-top: min(1.4em, 2.8svh); }
+.flavor-panel .meters li { grid-template-columns: 4.1em 1fr; line-height: clamp(1.6em, 4.75svh, 2.17em); }
+.meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; height: 14px; }
+.meter i { background: rgb(8 4 11 / .18); }
+.meter .on { background: color-mix(in srgb, var(--violet) 60%, var(--deep)); }
+.flavor-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; margin-top: min(1.4em, 2.8svh); }
+
+.about { padding-block: max(16px, 5svh); }
+.about .copy { max-width: min(max(37rem, 42%), 46%); }
+.about .copy h2 + p { margin-top: min(26px, 3.2svh); }
+.about .copy p { max-width: 30em; font-size: clamp(1.0625rem, min(1.35vw, 2.4svh), 1.6rem); text-wrap: pretty; }
+
+.closing { padding-bottom: max(24px, 10.8svh); }
+/* Without the clip a hairline of the drawing shows above the footer */
+.closing .scene { clip-path: inset(0 0 1px); }
+.closing .scene::after { background: linear-gradient(to top, var(--ink) 8%, transparent 60%); }
+.closing h2 { font-size: clamp(1.9rem, min(4.97vw, 10svh), 6rem); }
+.closing .copy p { max-width: 24.5em; font-size: clamp(1.0625rem, min(1.5vw, 2.7svh), 1.6rem); text-wrap: pretty; }
+.button { display: inline-block; margin-top: 28px; padding: 16px 24px; background: var(--bone); color: var(--ink); font-size: 1rem; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .closing .button { opacity: 0; } }
+.button:hover { background: var(--violet); color: var(--bone); }
+
+.site-footer { display: grid; grid-template-columns: 1fr auto auto; gap: 56px clamp(24px, 7vw, 100px); padding: 96px var(--side) 32px; font-size: 1.125rem; }
+.site-footer .brand { font-size: 3.25rem; }
+.site-footer h2 { max-width: none; font-size: 1.375rem; margin-bottom: 12px; }
+.site-footer a { display: inline-flex; align-items: center; gap: 10px; padding-block: 7px; }
+.site-footer svg { width: 1.2em; height: 1.2em; fill: currentColor; }
+.disclaimer { grid-column: 1 / -1; font-size: 1rem; text-wrap: pretty; }
+
+/* Tall screens: the drawing on top, the text under it */
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+  .screen { padding-bottom: 40px; }
+  .scene { bottom: auto; height: var(--art-h, 100%); }
+  .scene::after { background: linear-gradient(to top, var(--ink) 2%, transparent 35%); }
+  .hero { --art-h: 75%; padding-bottom: 9svh; }
+  .hero .copy { align-self: stretch; text-align: left; }
+  .hero h1 { font-size: calc((100vw - 2 * var(--side)) / 4.8); }
+  .hero .copy p { margin: 8px 0 0; }
+  .site-footer { grid-template-columns: 1fr 1fr; gap: 32px 24px; padding-top: 56px; }
+  .site-footer .brand { grid-column: 1 / -1; font-size: 2.35rem; }
+}
+
+@media (max-width: 600px) {
+  .flavors { grid-template-columns: 1fr; gap: 28px; }
+  .flavor-picker { gap: 12px; }
+  .flavor-pick { gap: 16px; }
+  .flavor-pick img { width: 82%; }
+  .flavor-pick[aria-pressed='true'] img { width: 100%; }
+  .flavors h2 { font-size: min(10vw, 3.5rem); }
+  .flavor-panel { font-size: 1.0625rem; }
+  .flavor-panel > * + * { margin-top: 12px; }
+  .flavor-panel h3 { font-size: 10vw; }
+  .flavor-panel .meters, .flavor-panel dl { margin-top: 24px; }
+  .flavor-panel .meters li { line-height: 2.17em; }
+}
+
+/* About us and the closing on tall screens: the drawing on top, the text under it */
+@media (max-aspect-ratio: 1/1) {
+  .about, .closing { justify-content: flex-start; }
+  .about { --art-h: 58svh; --fx: .84; padding-top: 47svh; }
+  .about .scene::after { background: linear-gradient(to top, var(--ink) 2%, transparent 35%); }
+  .about .copy { max-width: none; width: 100%; }
+  .about .copy > * + *, .about .copy h2 + p { margin-top: 12px; }
+  .about h2 { font-size: min(8vw, 3.7rem); }
+  .about .copy p { font-size: clamp(1rem, 2.2vw, 1.25rem); line-height: 1.45; }
+  /* The text starts at --top and the cat stays above it */
+  .closing { --top: min(63svh, 100svh - 290px); --art-h: calc(var(--top) * 1.08); padding-top: var(--top); padding-bottom: 40px; }
+  .closing .scene::after { background: linear-gradient(to top, var(--ink) 2%, transparent 35%); }
+  .closing h2 { font-size: min(9.2vw, 4.6rem); }
+  .closing .copy p { font-size: clamp(1.1rem, 2.2vw, 1.35rem); }
+}
+
+/* The cat of the second scene looks right: the text starts where it ends, at 56% of the drawing */
+@media (min-aspect-ratio: 101/100) {
+  /* Screen 11: the paragraph starts further left, and its lines keep the same length */
+  .sip .copy p { max-width: 27.85em; padding-right: .85em; }
+  .can-left .copy { --w: max(100vw, 177.683svh); align-self: stretch; width: auto; margin-left: calc((100vw - var(--w)) * .5 + .561 * var(--w) - var(--side)); }
+}
+
+/* Squarer screens show bigger cans, and short ones leave less room */
+@media (min-aspect-ratio: 101/100) and (max-aspect-ratio: 3/2) {
+  .cold .copy { width: 38%; }
+}
+@media (min-aspect-ratio: 101/100) and (max-height: 700px) {
+  .ingredients { --room: 100px; }
+  .sip .scene::after { background: linear-gradient(to top, var(--ink) 20%, transparent 50%); }
+}
+
+/* The brand, Ingredients, Cold and The sip on tall screens. Sideways phones keep the wide layout */
+@media (max-aspect-ratio: 1/1) {
+  .brand-scene { padding-bottom: calc(10.6svh - 23px); }
+  .brand-scene .scene::after { background: linear-gradient(to top, var(--ink) 2%, transparent 50%); }
+  .brand-scene .copy { width: 100%; }
+  .brand-scene h2 { font-size: min(9.6vw, 4.6rem); }
+  .big-can { top: 11%; height: 33%; }
+  .can-right .big-can { right: 8%; }
+  /* Upright, the second can changes side, as in screen 06 on the phone */
+  .can-left .big-can { left: auto; right: 7%; }
+  .scene-2 { --fx: .53; }
+  .scene-3 { --fx: .52; }
+  .scene-3 .big-can { top: 50%; z-index: 1; }
+
+  .ingredients { --room: 180px; }
+  .ingredients ul { grid-template-columns: 1fr; gap: 40px; margin-top: 8px; }
+  .ingredient h3, .ingredient p { padding-inline: var(--side); }
+  .ingredient h3 { font-size: 1.5rem; }
+  /* The files are black at the top: each drawing rises over that black, short of the text above */
+  .ingredients ul { --art: min(100vw, 554px, (100svh - var(--room)) * .6442); }
+  .ingredient-art { margin-bottom: 0; }
+  .ingredient:nth-child(1) .ingredient-art { margin-top: calc(40px - .356 * var(--art)); }
+  .ingredient:nth-child(2) .ingredient-art { margin-top: calc(28px - .43 * var(--art)); }
+  .ingredient:nth-child(3) .ingredient-art { margin-top: calc(28px - .17 * var(--art)); }
+
+  /* The drawing takes the height the text leaves; the height is set so it can measure that room */
+  .cold, .sip { height: 100svh; justify-content: flex-end; }
+  .cold .scene, .sip .scene { position: relative; flex: 1; min-height: 0; margin: -96px calc(-1 * var(--side)) -60px; }
+  .cold .scene::after, .sip .scene::after { background: linear-gradient(to top, var(--ink) 2%, transparent 35%); }
+  .cold { --fx: .15; padding-block: 96px 9svh; }
+  .cold .scene { margin-bottom: -90px; }
+  .cold .art { scale: 1.2; }
+  .cold .copy { width: 100%; }
+  .cold h2 { font-size: min(8vw, 3.5rem); }
+  .cold .temperature { font-size: min(26vw, 12.8svh); }
+  .sip-name { font-size: calc((100vw - 2 * var(--side)) / 4.8); }
+  .sip .copy { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+/* Short phones: the closing starts higher, so the link does not touch the bottom edge */
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .closing { --top: calc(100svh - 330px); }
+}
+
+/* The machine upright: the text starts at --top, and the drawing shrinks so the tray stays above it */
+@media (max-aspect-ratio: 1/1) {
+  .machine { --top: min(47svh, 100svh - 360px); --art-h: calc(var(--top) * 1.128); --fx: .87; padding-top: var(--top); padding-bottom: 12px; background: linear-gradient(transparent 55%, rgb(53 9 79 / .35) 78%, transparent); }
+  .machine .scene::after { background: linear-gradient(to top, var(--ink) 2%, transparent 35%); }
+  .machine .copy { max-width: none; width: 100%; }
+  .machine h2 { font-size: clamp(1.6rem, 7.95vw, 4rem); }
+  .machine .copy p { line-height: 1.4; font-size: 1rem; }
+  .machine .copy > .machine-intro { margin-top: 8px; }
+  .machine .copy > .flavor-buttons { margin-top: 16px; }
+  .machine-choice h3 { font-size: 1.75rem; }
+  .machine .machine-choice p { margin-top: 2px; }
+  .machine-choice .meters { margin-top: 10px; }
+  .machine-choice .meters li { line-height: 26px; }
+  .machine[data-chosen] .machine-intro { display: none; }
+  .flavor-buttons { gap: 8px; }
+  .flavor-button { flex: 1; min-height: 48px; padding-inline: 4px; font-size: .9375rem; white-space: nowrap; }
+  .machine .copy > .machine-choice { margin-top: 21px; }
+}
+
+/* Little height, either way: everything gets compact */
+@media (min-aspect-ratio: 101/100) and (max-height: 560px), (min-aspect-ratio: 101/100) and (max-width: 720px), (max-aspect-ratio: 1/1) and (max-height: 620px) {
+  .machine h2 { font-size: 1.5rem; max-width: none; }
+  .machine .copy p { line-height: 1.3; font-size: .9375rem; }
+  .machine .copy > .machine-intro, .machine .copy > .flavor-buttons, .machine .copy > .machine-choice { margin-top: 8px; }
+  .flavor-buttons { gap: 8px; }
+  .flavor-button { min-height: 36px; padding-inline: 8px; font-size: .9375rem; white-space: nowrap; }
+  .machine-choice h3 { font-size: 1.5rem; }
+  .machine .machine-choice p { margin-top: 1px; }
+  .machine-choice .meters { margin-top: 6px; }
+  .machine-choice .meters li { line-height: 19px; }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 620px) {
+  .machine { --top: min(47svh, 100svh - 295px); }
+}
+
+/* Almost square: the wider title and drawing leave the chosen can less room, so the text starts higher */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 1/1) and (max-width: 720px) and (min-height: 621px) {
+  .machine { --top: min(47svh, 100svh - 385px); }
+}
+
+/* Narrow and short desktop windows: the column wraps more, and the last meter needs the top margin */
+@media (min-width: 721px) and (max-width: 903px) and (min-height: 561px) and (max-height: 600px) {
+  .machine { padding-top: 4svh; }
+}
+
+/* Sideways phones */
+@media (min-aspect-ratio: 101/100) and (max-height: 560px), (min-aspect-ratio: 101/100) and (max-width: 720px) {
+  .hero .scene::after { background: linear-gradient(to bottom, rgb(8 4 11 / .85) 8%, transparent 32%), linear-gradient(to top, var(--ink) 2%, transparent 50%); }
+  .site-header { text-shadow: 0 0 4px var(--ink), 0 0 10px var(--ink); }
+  /* The top margin follows the free height, so the title stays put when a can is chosen */
+  .machine { --gap: clamp(10px, 4.5svh, 20px); padding-top: max(8px, (100svh - 250px) / 2); padding-bottom: 8px; }
+  .machine .copy { max-width: var(--clear); }
+  .machine h2 { font-size: min(var(--clear) / 12.6, 9svh, 2.4rem); }
+  .machine .copy > .flavor-buttons, .machine .copy > .machine-choice { margin-top: var(--gap); }
+  .machine-choice h3 { font-size: min(1.5rem, 6.2svh); }
+  .machine[data-chosen] .machine-intro { display: none; }
+  /* The column of About us ends before the cat */
+  .about { padding-block: 16px; }
+  .about .copy { max-width: 50%; }
+  .about .copy > * + * { margin-top: 8px; }
+  .about h2 { font-size: min(3.8vw, 8svh); }
+  .about .copy p { font-size: .9375rem; line-height: 1.4; }
+  .closing { padding-bottom: 24px; }
+  .closing .copy p { font-size: .9375rem; }
+  .closing .button { margin-top: 16px; }
+  .ingredients { --room: 120px; }
+  .ingredient h3 { font-size: 1.25rem; }
+  .ingredient p, .cold h2 + p, .sip .copy p { font-size: .9375rem; line-height: 1.45; }
+  /* The can fills the low half of the sip, so here the words get a column of their own */
+  .sip { justify-content: center; padding-block: 16px; }
+  .sip .scene { left: 46%; }
+  .sip .scene::after { background: linear-gradient(to right, var(--ink) 1%, transparent 30%), linear-gradient(to top, var(--ink) 2%, transparent 30%); }
+  .sip .copy { flex-direction: column; align-items: flex-start; gap: 8px; width: 42%; }
+  .sip .copy p { padding-right: 0; }
+  .sip-name { font-size: calc((100vw - 2 * var(--side)) * .42 / 4.8); }
+}
+
+/* Little height, sideways: the second brand scene and Flavors fit in one screen */
+@media (min-aspect-ratio: 101/100) and (max-height: 560px) {
+  .brand-scene.can-left { padding-top: 16px; }
+  .can-left .copy { margin-left: calc((100vw - var(--w)) * .5 + .575 * var(--w) - var(--side)); }
+  .can-left .copy p { font-size: .9375rem; line-height: 1.45; }
+  .flavors { gap: 8px clamp(24px, 5.35vw, 96px); padding-block: 10px; }
+  .flavors h2 { font-size: 1.75rem; }
+  .flavor-panel { line-height: 1.4; }
+  .flavor-panel > * + * { margin-top: 5px; }
+  .flavor-panel h3 { font-size: 1.75rem; }
+  .flavor-panel .meters, .flavor-panel dl { margin-top: 8px; }
+  .flavor-panel .meters li { line-height: 1.35em; }
+}
+
+/* The narrowest sideways phones: the other two scenes end their column before the head of the cat */
+@media (min-aspect-ratio: 101/100) and (max-width: 720px) {
+  .can-right .copy { width: calc(49vw - var(--side) - 4px); }
+  .can-right .copy p { font-size: .9375rem; line-height: 1.45; }
+}
+
+/* Narrow sideways phones: the cat sits further left than the window, so the mix line and the meters stop before it */
+@media (min-aspect-ratio: 101/100) and (max-height: 560px) and (max-width: 815px), (min-aspect-ratio: 101/100) and (max-width: 720px) {
+  .machine { --cat: calc(.575 * var(--w) - (var(--w) - 100vw) * var(--fx) - var(--side) - 6px); }
+  .machine .machine-choice p { max-width: var(--cat); }
+  .machine-choice .meters li { max-width: min(420px, var(--cat)); }
+  .ingredient h3, .ingredient p { padding-inline: 14px 8px; }
+  .ingredient h3 { font-size: 1.125rem; }
+}

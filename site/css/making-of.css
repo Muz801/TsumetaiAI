@@ -1,0 +1,42 @@
+.back { font-size: 1rem; font-weight: 700; }
+
+main, .end { padding-inline: var(--side); }
+.end { padding-block: 40px 72px; }
+
+/* The drawing bleeds to both edges; the title sits on its empty left side */
+.cover { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: clamp(260px, 72svh, 56.28vw); margin: 0 calc(-1 * var(--side)) 24px; padding: 0 var(--side); }
+.cover img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 100% 35%; }
+.cover::after { content: ''; position: absolute; inset: 0 0 -1px; z-index: -1; background: linear-gradient(to top, var(--ink) 4%,transparent 45%), linear-gradient(to bottom, rgb(8 4 11 / .85) 8%, transparent 35%), linear-gradient(to right, rgb(8 4 11 / .7), transparent 55%); }
+h1 { font-size: clamp(2.2rem, min(6vw, 12svh), 5.5rem); max-width: 9.5em; text-wrap: balance; }
+
+main p, main ul, main ol { max-width: 34em; text-wrap: pretty; }
+main p, main ul, main ol, table { margin-top: 16px; }
+main h2 { margin-top: 72px; max-width: none; font-size: clamp(1.6rem, 3vw, 2.6rem); }
+ul { list-style: disc; }
+ul, ol { padding-left: 1.3em; }
+li + li { margin-top: 8px; }
+main strong { display: block; }
+
+table { width: 100%; max-width: 56rem; border-collapse: collapse; text-align: left; line-height: 1.4; }
+th, td { padding: 10px 16px 10px 0; border-bottom: 1px solid rgb(211 200 195 / .25); text-align: left; vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+.team th:first-child { width: 18%; }
+.team td { width: 41%; }
+.figures, .found { max-width: 38rem; }
+.figures :is(th, td) + :is(th, td) { text-align: right; }
+.figures { font-variant-numeric: tabular-nums; }
+tfoot :is(th, td) { font-weight: 700; }
+
+/* Upright: the crate fills the width, so the title goes under the drawing */
+@media (max-aspect-ratio: 1/1) {
+  .cover { --art: min(80vw, 50svh); display: block; height: auto; padding-top: var(--art); }
+  .cover img, .cover::after { bottom: auto; height: var(--art); }
+}
+
+/* Phones: the tables keep their columns, smaller and closer */
+@media (max-width: 600px) {
+  table { font-size: .875rem; }
+  th, td { padding-right: 8px; }
+}
+
+.inline { text-decoration: underline; text-underline-offset: .2em; }

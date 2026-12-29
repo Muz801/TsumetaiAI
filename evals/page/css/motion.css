@@ -1,0 +1,241 @@
+/* Motion. Everything here hangs from classes that js/motion.js adds, so without it the page is untouched. */
+
+/* ---- The flight into the moon (hero to machine) ---- */
+
+/* --flight is the scroll from the first screen to the landed machine, --hold how long it then stays */
+.flight { --flight: 220svh; --hold: 48svh; }
+@media (max-aspect-ratio: 1/1) { .flight { --hold: 36svh; } }
+.flight main { position: relative; }
+/* Stands where the machine lands and carries its id, because a pinned section cannot be a link target */
+.flight-anchor { position: absolute; top: var(--flight); left: 0; height: var(--hold); pointer-events: none; }
+
+/* Both sections stay in the window while the scroll drives the camera */
+.flight .hero { position: sticky; top: 0; z-index: 1; background: var(--ink); }
+.flight .hero .art { transform-origin: 66.2% 31.3%; }
+.flight-space { height: calc(var(--flight) + var(--hold) - var(--hh, 100svh)); }
+.flight .machine { position: sticky; bottom: calc(100dvh - var(--mh, 100svh)); overflow: clip; }
+
+/* The light of the moon, which turns out to be the window */
+.flight-light { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; visibility: hidden; }
+.flight-light i { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
+.flight-halo { width: 1000px; height: 1000px; border-radius: 50%; background: radial-gradient(closest-side, #f0e7f2, #e6d5ee 26%, rgb(212 170 240 / .94) 42%, rgb(196 107 255 / .5) 66%, rgb(196 107 255 / 0)); }
+.flight-fill { width: 100%; height: 100%; background: radial-gradient(farthest-corner, #f0e7f2, #dfc6ee 38%, #b66de8); }
+
+/* Texts are never left half shown: they come and go on their own time, not with the scroll */
+.flight-ready .site-header, .flight-ready .hero .copy > * { transition: opacity .2s, transform .2s; }
+.flight-gone .site-header { opacity: 0; pointer-events: none; }
+.flight-gone .hero .copy > * { opacity: 0; transform: translateY(14px); }
+.flight .machine .copy > * { opacity: 0; transform: translateY(16px); }
+.flight-ready .machine .copy > * { transition: opacity .15s, transform .15s; }
+.flight-arrived .machine .copy > * { opacity: 1; transform: none; }
+.flight-ready.flight-arrived .machine .copy > * { transition-duration: .4s; }
+.flight-ready.flight-arrived .machine .copy > :nth-child(2) { transition-delay: .07s; }
+.flight-ready.flight-arrived .machine .copy > :nth-child(n + 3) { transition-delay: .14s; }
+.flight:not(.flight-arrived) .machine :is(.copy, .can-slot) { pointer-events: none; }
+
+/* ---- The can ---- */
+
+.fall-can { position: absolute; pointer-events: none; }
+.fall-can img { position: absolute; top: 0; height: 100%; max-width: none; }
+.fall-can .fall-plain { left: 0; width: 100%; }
+.fall-can .fall-detail { left: 50%; translate: -50% 0; opacity: 0; }
+.machine.is-falling .tray-can:not(.is-leaving) { visibility: hidden; }
+/* The one before: it fades where it was and settles back into the window */
+.is-leaving { pointer-events: none; animation: can-leave .18s ease-in forwards; }
+.can-slot.is-returning img { animation: can-return .35s ease-out .1s both; }
+@keyframes can-leave { to { opacity: 0; } }
+@keyframes can-return { from { opacity: 0; transform: translateY(-8%); } }
+
+/* The hit: only the machine moves, not the forest and not the cat, so the copy is cut to its outline */
+.machine-body { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; clip-path: polygon(62% 11.4%, 86.7% 8.2%, 91.3% 11.6%, 91.1% 85.9%, 67.9% 86.3%, 67.9% 63.3%, 62% 63.3%); }
+.art.is-hit .machine-body { visibility: visible; }
+.art.is-hit > :is(.machine-body, .window-glow, .machine-window, .machine-tray) { animation: machine-hit .36s linear; }
+@keyframes machine-hit {
+  12% { transform: translate(0, calc(var(--w) * .0032)); }
+  32% { transform: translate(calc(var(--w) * -.0018), calc(var(--w) * -.0014)); }
+  52% { transform: translate(calc(var(--w) * .0012), calc(var(--w) * .0009)); }
+  74% { transform: translate(calc(var(--w) * -.0006), 0); }
+}
+
+/* ---- The air ---- */
+
+.machine-dim, .mist, .leaf, .leaf i { position: absolute; pointer-events: none; }
+
+/* The old tube: the light behind the cans dips twice, then once more weakly, every 13 seconds */
+.machine-dim { left: 64.474%; top: 28.268%; width: 16.806%; height: 25.824%; opacity: 0; background: radial-gradient(closest-side, var(--ink) 70%, transparent 135%); animation: tube 13s linear infinite; }
+.art.is-hit > .machine-dim { animation: tube 13s linear infinite, machine-hit .36s linear; }
+@keyframes tube {
+  0%, 41%, 45%, 78%, 80.5%, 100% { opacity: 0; }
+  41.5% { opacity: .34; }
+  42.2% { opacity: .06; }
+  42.8% { opacity: .26; }
+  78.6% { opacity: .18; }
+}
+
+/* Mist over the path, between the words and the machine */
+.mist { border-radius: 50%; background: radial-gradient(closest-side, rgb(178 96 236 / .5), rgb(140 62 204 / .24) 55%, transparent); animation: drift ease-in-out infinite alternate; }
+.mist-1 { left: 31%; top: 65%; width: 26%; height: 17%; animation-duration: 19s; animation-delay: -6s; }
+.mist-2 { left: 36%; top: 75%; width: 21%; height: 14%; animation-duration: 14s; animation-delay: -11s; }
+.mist-3 { left: 39%; top: 56%; width: 18%; height: 13%; animation-duration: 26s; animation-delay: -3s; }
+/* It stops short of the cat: passing over its back it looked like a smudge */
+@keyframes drift {
+  from { transform: translateX(-16%); opacity: .25; }
+  to { transform: translateX(14%); opacity: .8; }
+}
+
+/* A few small leaves, dark or only an outline. Each falls, waits out of sight and falls again */
+.leaf { top: -4%; width: 0; height: 100%; opacity: 0; animation: leaf-fall linear infinite; }
+.leaf i { left: 0; top: 0; width: calc(9px + var(--w) * .008); aspect-ratio: 26 / 12; animation: leaf-turn ease-in-out infinite alternate; }
+.leaf svg { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--ink); stroke: rgb(196 107 255 / .7); stroke-width: 1px; stroke-linejoin: miter; }
+.leaf path { vector-effect: non-scaling-stroke; }
+.leaf path + path { fill: none; }
+.leaf-1 { left: 47%; animation-duration: 21s; animation-delay: -4s; }
+.leaf-2 { left: 56%; animation-duration: 27s; animation-delay: -19s; }
+.leaf-3 { left: 92%; animation-duration: 24s; animation-delay: -9s; }
+.leaf-4 { left: 59%; animation-duration: 33s; animation-delay: -1s; }
+.leaf-1 i { animation-duration: 2.6s; }
+.leaf-2 i { animation-duration: 3.4s; }
+.leaf-3 i { animation-duration: 3s; }
+.leaf-4 i { animation-duration: 2.2s; }
+.leaf-2 svg, .leaf-4 svg { fill: none; }
+@keyframes leaf-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  5% { opacity: 1; }
+  54% { opacity: 1; }
+  60%, 100% { transform: translateY(86%); opacity: 0; }
+}
+@keyframes leaf-turn {
+  from { transform: translateX(-90%) rotate(-35deg); }
+  to { transform: translateX(90%) rotate(55deg); }
+}
+
+.machine.is-still :is(.machine-dim, .mist, .leaf, .leaf i) { animation-play-state: paused; }
+
+/* Sideways phones: the words reach almost to the window, so the leaves fall in the gap or past the machine */
+@media (min-aspect-ratio: 101/100) and (max-height: 560px), (min-aspect-ratio: 101/100) and (max-width: 720px) {
+  .leaf-1 { left: 62.4%; }
+  .leaf-2 { left: 95%; }
+  .leaf-4 { left: 62.6%; }
+  .leaf-1 i, .leaf-4 i { animation-name: leaf-turn-narrow; }
+}
+@keyframes leaf-turn-narrow {
+  from { transform: translateX(-30%) rotate(-35deg); }
+  to { transform: translateX(10%) rotate(55deg); }
+}
+
+/* ---- The brand: one screen that changes three times ---- */
+
+/* All three scenes share one cell and stick there. 5.38 screens: see OPENS and WHOLE in motion.js */
+.brand-live .brand-story { display: grid; height: calc(538svh); }
+.brand-live .brand-scene { grid-area: 1 / 1; align-self: start; position: sticky; top: 0; height: 100svh; }
+.brand-live .brand-scene .scene { clip-path: circle(0); }
+.brand-live .brand-scene:not(.is-told) { pointer-events: none; }
+/* The words and the can of a scene: gone quickly; the next ones wait for that, so there are never two */
+.brand-live .brand-scene :is(.copy > *, .big-can) { opacity: 0; translate: 0 16px; }
+.brand-live .brand-scene.is-told :is(.copy > *, .big-can) { opacity: 1; translate: none; }
+.brand-ready .brand-scene :is(.copy > *, .big-can) { transition: opacity .16s, translate .16s; }
+.brand-ready .brand-scene.is-told :is(.copy > *, .big-can) { transition-duration: .4s; transition-delay: .16s; }
+.brand-ready .brand-scene.is-told .copy > p { transition-delay: .23s; }
+
+/* Their leaves, the same as the machine's. Each falls down to the words (--fall), waits and falls again */
+.brand-leaf { top: 0; height: var(--fall, 40%); animation-name: brand-leaf; }
+.brand-leaf i { width: calc(9px + min(.6vw, 11px)); }
+.brand-leaf-2 svg, .brand-leaf-4 svg { fill: none; }
+.brand-leaf-1 { left: 12%; }
+.brand-leaf-2 { left: 31%; }
+.brand-leaf-3 { left: 49%; }
+.brand-leaf-4 { left: 62%; }
+.brand-leaf-1 i { animation-duration: 2.6s; }
+.brand-leaf-2 i { animation-duration: 3.4s; }
+.brand-leaf-3 i { animation-duration: 3s; }
+.brand-leaf-4 i { animation-duration: 2.2s; }
+/* The can of the second scene is on the left */
+.can-left .brand-leaf-1 { left: 36%; }
+.can-left .brand-leaf-2 { left: 45%; }
+.can-left .brand-leaf-3 { left: 62%; }
+.can-left .brand-leaf-4 { left: 76%; }
+/* Upright, every can is on the right */
+@media (max-aspect-ratio: 1/1) {
+  .brand-scene .brand-leaf-1 { left: 9%; }
+  .brand-scene .brand-leaf-2 { left: 24%; }
+  .brand-scene .brand-leaf-3 { left: 41%; }
+  .brand-scene .brand-leaf-4 { left: 54%; }
+}
+@keyframes brand-leaf {
+  0% { transform: translateY(0); opacity: 0; }
+  6% { opacity: 1; }
+  58% { opacity: 1; }
+  66%, 100% { transform: translateY(100%); opacity: 0; }
+}
+.brand-story.is-still :is(.leaf, .leaf i) { animation-play-state: paused; }
+
+/* ---- Ingredients, Cold and The sip ---- */
+
+/* The tracks exist only with motion. Cold and The sip stay in place while theirs pass */
+.cold-track { height: 370svh; }
+.sip-track { height: 200svh; }
+.cold-track > .cold, .sip-track > .sip { position: sticky; top: 0; height: 100svh; }
+/* Ingredients holds only where the three stand side by side. --ing-top is measured in motion.js.
+   It needs its own ink: once it sticks, the drawings can only blend with what is inside it */
+@media (min-aspect-ratio: 101/100) {
+  .ingredients-track { height: calc(var(--ing-h, 100svh) + 100svh); }
+  .ingredients-track > .ingredients { position: sticky; top: var(--ing-top, 0px); background: var(--ink); }
+}
+
+/* The drawings wait in the dark and light one after the other. The words are never dimmed.
+   The pictures fade, not their box: a faded box would stop them blending with the ink */
+.ingredients.is-dimmed .ingredient-art > img { opacity: .25; }
+.ingredients.is-ready .ingredient-art > img { transition: opacity .9s ease-in-out; }
+.ingredients.is-dimmed .is-lit .ingredient-art > img { opacity: 1; }
+.ingredients.is-dimmed .is-lit .ingredient-art > .smoke { opacity: .6; }
+@media (min-aspect-ratio: 101/100) {
+  .ingredients .is-lit:nth-child(2) .ingredient-art > img { transition-delay: .5s; }
+  .ingredients .is-lit:nth-child(3) .ingredient-art > img { transition-delay: 1s; }
+}
+
+/* Smoke from the tea: two copies, one after the other. The window over them stays put and fades
+   their top and bottom, so they leave the leaves and never climb to the words above the drawing */
+.smoke-rise { position: absolute; left: 31.05%; top: 0; width: 68.95%; aspect-ratio: 382 / 560; overflow: hidden; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .9s 1.2s; mask-image: linear-gradient(transparent 14%, #000 44%, #000 82%, transparent 98%); }
+.ingredients .is-lit .smoke-rise { opacity: 1; }
+.ingredient-art .smoke-rise img { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: auto; object-fit: fill; mix-blend-mode: normal; opacity: 0; clip-path: polygon(24% 0, 92% 0, 92% 56%, 98% 70%, 98% 100%, 69% 100%, 68% 83%, 64% 73%, 54% 67%, 39% 59%, 24% 53%); animation: smoke 8s linear infinite; }
+.ingredient-art .smoke-rise img + img { animation-delay: -4s; }
+@keyframes smoke {
+  0% { transform: translate(0, 6%); opacity: 0; }
+  30% { opacity: .75; }
+  60% { transform: translate(1.5%, -4%); opacity: .55; }
+  100% { transform: translate(-1%, -14%); opacity: 0; }
+}
+
+/* Frost: a light whitening with fine grains of ice, only near the edges. Part of the drawing, under the words */
+.frost { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(farthest-side, transparent 90%, rgb(222 208 240 / .07) 108%, rgb(236 230 248 / .3) 142%); }
+.frost::before { content: ''; position: absolute; inset: 0; opacity: .3; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.42' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .98 0 0 0 7 -3.8'/></filter><rect width='300' height='300' filter='url(%23f)'/></svg>"); mask-image: radial-gradient(farthest-side, transparent 90%, rgb(0 0 0 / .5) 110%, #000 140%); }
+
+/* Upright, these drawings end on a fraction of a pixel, and a hairline shows there. A clip at that
+   same fraction leaves it; a mask that ends on whole pixels before it does not */
+@media (max-aspect-ratio: 1/1) { .cold-track .scene, .sip-track .scene { mask-image: linear-gradient(#000 calc(100% - 3px), transparent 0); } }
+
+.about .eye { animation: gaze 2.8s ease-in-out infinite alternate; }
+@keyframes gaze { from { opacity: .7; } to { opacity: 0; } }
+
+/* The name, before it arrives */
+.sip-name.is-waiting { opacity: 0; }
+
+/* A drop gathers on the lip, falls a little way (--fall) and is gone */
+.sip-drop { width: .75%; translate: -50% 0; transform-origin: 50% 0; opacity: 0; pointer-events: none; animation: drip 3.4s infinite; }
+.sip-drop svg { display: block; width: 100%; fill: var(--bone); stroke: var(--ink); stroke-width: .8; }
+.sip.is-still .sip-drop, .ingredients.is-still .smoke-rise img { animation-play-state: paused; }
+@keyframes drip {
+  0% { transform: scale(.2); opacity: 0; }
+  10% { opacity: 1; }
+  36% { transform: scale(1); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  52% { opacity: .8; }
+  60%, 100% { transform: translateY(var(--fall, 0px)) scale(.9, 1.15); opacity: 0; }
+}
+
+/* Upright, the tint under the drawing waits for the drawing to be back in its place */
+@media (max-aspect-ratio: 1/1) {
+  /* Without the clip, a hairline of the drawing shows along its lower edge while it is scaled */
+  .flight .machine .scene { clip-path: inset(0 0 2px); }
+  .flight .machine { background: none; }
+  .flight .machine::before { content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: var(--tint, 1); background: linear-gradient(transparent 55%, rgb(53 9 79 / .35) 78%, transparent); }
+}

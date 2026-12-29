@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Making of Tsumetai</title>
+  <meta name="description" content="How Pablo Arguedas imagined a soda that does not exist and directed a small team of AI agents to build its page.">
+  <link rel="canonical" href="https://demomzts.netlify.app/making-of.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tsumetai">
+  <meta property="og:title" content="Making of Tsumetai">
+  <meta property="og:description" content="How Pablo Arguedas imagined a soda that does not exist and directed a small team of AI agents to build its page.">
+  <meta property="og:url" content="https://demomzts.netlify.app/making-of.html">
+  <meta property="og:image" content="https://demomzts.netlify.app/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A cat on a rock under a tree, looking at a full moon, with the name Tsumetai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reggae+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/making-of.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" lang="ja">冷たい</a>
+    <a class="back" href="index.html">Back to Tsumetai</a>
+  </header>
+
+  <main>
+    <div class="cover">
+      <img src="img/crate.webp" width="1672" height="941" alt="A black cat with glowing eyes lying on a crate of cans beside a stone lantern">
+      <h1>How this page was made</h1>
+    </div>
+
+    <p>I’m Pablo Arguedas. Tsumetai is a soda I made up, and this is its page. I wanted to show what one person with a clear idea can build by directing a small team of AI agents.</p>
+
+    <h2>My part</h2>
+    <p>The concept and the creative direction are mine: a Japanese soda, ink drawings, a black cat, always at night. I made the drawings with ChatGPT, decided what stayed and what went, and said when each part was good enough.</p>
+    <p>I also ran the project. The work was planned in stages, I led the agents through each one, and nothing moved on until I approved it. The agents wrote the code. Claude was my working tool from the plan to the last check.</p>
+
+    <h2>Decisions that shaped the page</h2>
+    <ul>
+      <li><strong>The flight into the moon stays.</strong> It was the moment I liked most, and nothing was allowed to weaken it.</li>
+      <li><strong>A website, not a slideshow.</strong> An early version felt like a presentation. I asked for life in every section and dropped the story told in steps, so the drawings carry the brand.</li>
+      <li><strong>Nothing behind the text.</strong> I rejected the boxes and the cards. The words go straight on the drawing.</li>
+      <li><strong>The can leaves the machine.</strong> I took out the button that sent people down the page. You pick a can, it drops, and you read about it right there.</li>
+      <li><strong>Colder, never warmer.</strong> The temperature starts at 3 °C and only goes down.</li>
+      <li><strong>A complete brand.</strong> I asked for an About us section and more depth in each flavor.</li>
+    </ul>
+
+    <h2 id="team">The team I directed</h2>
+    <p>A lead and four specialists, each with one job. The lead, the builder and motion finished the project on Claude Opus 5.6, and the reviewer and the critic on Claude Sonnet 5.6.</p>
+    <table class="team" aria-labelledby="team">
+      <thead>
+        <tr><th scope="col">Agent</th><th scope="col">What it does</th><th scope="col">What it may change</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Lead</th><td>Turns my orders into tasks, hands them out and judges what comes back</td><td>The project documents. Not the page</td></tr>
+        <tr><th scope="row">Builder</th><td>Structure, styles and behavior</td><td>The page, except its images, its libraries and the two animation files</td></tr>
+        <tr><th scope="row">Motion</th><td>The animation</td><td>The two animation files</td></tr>
+        <tr><th scope="row">Reviewer</th><td>Tries to break the page in a real browser</td><td>Nothing</td></tr>
+        <tr><th scope="row">Critic</th><td>Compares the page with the brief and the design</td><td>Nothing</td></tr>
+      </tbody>
+    </table>
+    <p>These limits are enforced in code. A small program checks every action before it happens and blocks what is not allowed. It stopped 42 actions during the project.</p>
+
+    <h2>How the work went</h2>
+    <p>One stage at a time. When something was built, an automatic check ran first, then the reviewer, then the critic. What mattered went back to be fixed. Then I decided.</p>
+    <ol>
+      <li>The plan</li>
+      <li>The first screens and the machine, without motion</li>
+      <li>The rest of the page, without motion</li>
+      <li>Motion of the first screen and the machine</li>
+      <li>Motion of the rest</li>
+      <li>A full review against the brief</li>
+      <li>A test of the reviewers</li>
+      <li>This page</li>
+      <li>My changes to how the page moves</li>
+    </ol>
+
+    <h2>What I changed at the end</h2>
+    <p>The page was finished and the checks passed. Then I used it, and I wanted it to move better, so I sent it back:</p>
+    <ul>
+      <li>The can had to fall inside the window, not in front of the machine.</li>
+      <li>Ingredients stayed stuck on the screen, and the temperature needed too much scroll.</li>
+      <li>The big cans and the texts had to move with the scroll, and the gaze of the cat had to change smoothly.</li>
+      <li>The sip needed its zoom and its drop, and the chosen can had to tremble.</li>
+    </ul>
+    <p>Each change became an exact value, and a check compared the page with all of them at computer and phone size. It went from 126 differences to none.</p>
+
+    <h2 id="tested">I also tested the reviewers</h2>
+    <p>I wanted to know if their verdicts could be trusted, so I ordered a test. A copy of the page got 10 faults planted on purpose, chosen so that the automatic check could not see them. The reviewer and the critic were not told.</p>
+    <table class="found" aria-labelledby="tested">
+      <thead>
+        <tr><th scope="col">Who</th><th scope="col">Planted faults found</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Reviewer</th><td>10 of 10</td></tr>
+        <tr><th scope="row">Critic</th><td>10 of 10</td></tr>
+        <tr><th scope="row">Automatic check</th><td>0 of 10, as intended</td></tr>
+      </tbody>
+    </table>
+    <p>It was one run, and every fault broke a written rule, so it is a good sign and not a guarantee.</p>
+    <p>On the real page they earned their place too. They found that people scrolling with the space bar went straight past the vending machine, and that turning a phone could leave you in another section. Both were fixed.</p>
+
+    <h2 id="took">What it took</h2>
+    <table class="figures" aria-labelledby="took">
+      <thead>
+        <tr><th scope="col">Agent</th><th scope="col">Runs</th><th scope="col">Minutes</th><th scope="col">List price</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Builder</th><td>22</td><td>102.7</td><td>$22.65</td></tr>
+        <tr><th scope="row">Motion</th><td>13</td><td>118.8</td><td>$27.90</td></tr>
+        <tr><th scope="row">Reviewer</th><td>26</td><td>156.3</td><td>$32.02</td></tr>
+        <tr><th scope="row">Critic</th><td>16</td><td>41.9</td><td>$7.95</td></tr>
+        <tr><th scope="row">Lead</th><td>not counted</td><td>not timed</td><td>$29.89</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Total</th><td>77</td><td>419.6</td><td>$120.41</td></tr>
+      </tfoot>
+    </table>
+    <p>The price is what the work would cost at list price. It ran on a subscription and was not billed this way. Three reviews that stopped at their limit, about 36 minutes, are in the price and not in the minutes.</p>
+
+    <h2>What I take from it</h2>
+    <ul>
+      <li><strong>Limits belong in code.</strong> A rule that is only words can be missed. One that blocks the action cannot.</li>
+      <li><strong>The one who builds does not grade.</strong> The agents that review cannot edit, and they saw problems the automatic check could not.</li>
+      <li><strong>Small tasks.</strong> Reviews that were too large ran out of turns. Splitting them solved it.</li>
+      <li><strong>Someone has to use the page.</strong> The last changes came from trying it, not from a report.</li>
+    </ul>
+    <p>The agents, their rules, the design and the checks are <a class="inline" href="https://github.com/Muz801/TsumetaiAI">on GitHub</a>.</p>
+  </main>
+
+  <footer class="end">
+    <a class="button" href="index.html">Back to Tsumetai</a>
+  </footer>
+</body>
+</html>
